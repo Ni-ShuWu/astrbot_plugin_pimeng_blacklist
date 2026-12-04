@@ -139,7 +139,7 @@ class PimengBlacklistPlugin(Star):
             )
         
         cached_result = self.service.get_cached_query(target_id, query_type)
-        if cached_result:
+        if cached_result and cached_result.get("success"):
             if cached_result.get("in_blacklist"):
                 data = cached_result.get("data", {})
                 return (
@@ -160,13 +160,13 @@ class PimengBlacklistPlugin(Star):
         if check_rate_limit and query_user_id:
             self.service.update_query_time(query_user_id)
         
-        self.service.set_cached_query(target_id, query_type, result)
-        
-        # Check if API call succeeded
+        # A failed lookup is not evidence that the target is not blacklisted.
         if not result.get("success"):
             error_msg = result.get('message', 'Unknown error')
             return f"❌ Query failed: {error_msg}"
         
+        self.service.set_cached_query(target_id, query_type, result)
+
         # API call succeeded, check if in blacklist
         if result.get("in_blacklist"):
             data = result.get("data", {})
