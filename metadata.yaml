@@ -1,6 +1,8 @@
 name: "astrbot_plugin_pimeng_blacklist"
-version: "3.1.0"
-description: "基于皮梦云黑库接入插件 - 支持查询/添加/删除/同步/自动踢出黑名单成员；支持与 AI 审核插件双向互调（审核结果同步拉黑、审核前查询黑库加重判定）"
+display_name: "皮梦云黑"
+short_desc: "为 OneBot v11 群聊提供皮梦云黑库查询、同步与群组保护。"
+version: "3.1.1"
+desc: "基于皮梦云黑库接入插件 - 支持查询/添加/删除/同步/自动踢出黑名单成员；支持与 AI 审核插件双向互调（审核结果同步拉黑、审核前查询黑库加重判定）"
 author: "N(Ni-ShuWu),P(Pimeng's)"
 license: "AGPL-3.0"
 homepage: "https://github.com/Ni-ShuWu/astrbot_plugin_pimeng_blacklist"
@@ -8,7 +10,7 @@ repo: "https://github.com/Ni-ShuWu/astrbot_plugin_pimeng_blacklist"
 tags: ["blacklist", "cloud", "security", "management", "automation"]
 
 # AstrBot 版本要求
-astrbot_version: ">=4.15.0" 
+astrbot_version: ">=4.15.0"
 # 声明支持平台
 support_platforms:
   - aiocqhttp

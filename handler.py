@@ -29,7 +29,7 @@ class EventHandler:
         """Handle message event - return message to send, or None if not sending."""
         user_id = str(event.get_sender_id())
         
-        is_group = hasattr(event, 'get_group_id') and event.get_group_id() is not None
+        is_group = hasattr(event, 'get_group_id') and bool(event.get_group_id())
         
         is_wake_up = False
         if hasattr(event, 'is_wake_up'):

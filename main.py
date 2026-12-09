@@ -13,7 +13,7 @@ from .service import BlacklistService
 from .handler import EventHandler
 from .notice import NoticeHandler
 
-__version__ = "3.1.0"
+__version__ = "3.1.1"
 
 # Constants
 LEVEL_NAMES = {1: "Minor", 2: "Moderate", 3: "Platform", 4: "Severe"}

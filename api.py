@@ -12,7 +12,7 @@ from typing import Optional
 class PimengAPI:
     """皮梦云黑库API客户端"""
     
-    def __init__(self, api_base: str, bot_token: str, request_timeout: int, logger, version: str = "3.1.0"):
+    def __init__(self, api_base: str, bot_token: str, request_timeout: int, logger, version: str = "3.1.1"):
         self.api_base = api_base.rstrip("/")
         self.bot_token = bot_token
         self.request_timeout = request_timeout
