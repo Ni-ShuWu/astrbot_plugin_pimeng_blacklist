@@ -36,7 +36,6 @@ def load_plugin():
     }
     for filename, symbol in (
         ("api", "PimengAPI"),
-        ("handler", "EventHandler"),
         ("notice", "NoticeHandler"),
     ):
         module = ModuleType(f"{package.__name__}.{filename}")

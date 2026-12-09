@@ -40,9 +40,9 @@
 
 ## 安装
 
-将本插件放入 AstrBot 的 `addons/` 目录即可。
+在 AstrBot WebUI 的插件管理页，从 GitHub 仓库链接或 ZIP 文件安装。也可将源码放入 AstrBot 的 `data/plugins/astrbot_plugin_pimeng_blacklist/` 目录后重载插件。
 
-> **注意**：仅支持 **aiocqhttp 平台**（NapCat / OneBot 协议）
+> **注意**：仅支持 **aiocqhttp 平台**（如 NapCat，使用 OneBot v11 协议）
 
 ## 配置
 
@@ -78,6 +78,12 @@ pimeng_blacklist:
 | `mute_threshold_minutes` | int | 10 | 禁言上报阈值（分钟），用户可自行调节 |
 | `enable_report_on_kick` | bool | false | Bot 被踢出群时自动上报群和管理员至云黑库（默认关闭，防止正常管理操作导致误伤） |
 | `report_level` | int | 3 | 自动上报使用的黑名单等级，1~3（等级 4 需面板操作） |
+
+## 数据与自动操作
+
+插件使用配置的皮梦云黑库 API：查询会发送目标 QQ 号或群号；添加、移除和可选自动上报会发送相应的 ID、原因及适用的违规等级。启用与 AI 审核插件的查询联动后，命中的等级和原因也可能随审核输入交给配置的模型。
+
+自动踢人和黑名单管理员进群时自动退群可分别关闭；Bot 被禁言或踢出后的云端上报默认关闭，请按群规则谨慎启用。
 
 ## 命令
 
